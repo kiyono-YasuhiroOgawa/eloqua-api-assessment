@@ -1,0 +1,67 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and fill in your values
+
+# Required: GCP Project Configuration
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+zone       = "us-central1-a"
+
+# Required: Eloqua OAuth Configuration
+eloqua_client_id     = "your-eloqua-client-id"
+eloqua_client_secret = "your-eloqua-client-secret"
+
+# Optional: Override default values
+environment = "prod"
+app_name    = "kairo-eloqua-assessment"
+domain_name = "your-domain.com"
+
+# Docker Configuration
+docker_image_tag = "latest"
+docker_registry  = "gcr.io"
+
+# Cloud Run Configuration
+cloud_run_min_instances = 1
+cloud_run_max_instances = 100
+cloud_run_cpu           = "2"
+cloud_run_memory        = "4Gi"
+cloud_run_timeout       = 300
+
+# Security Configuration
+allowed_origins = [
+  "https://your-domain.com",
+  "https://staging.your-domain.com"
+]
+
+allowed_ip_ranges = [
+  "0.0.0.0/0" # Allow all IPs (update for production)
+]
+
+enable_cloud_armor = true
+
+# BigQuery Configuration
+bigquery_dataset_location = "US"
+bigquery_retention_days   = 90
+
+# Monitoring Configuration
+enable_monitoring = true
+alert_email       = "your-email@example.com"
+
+# Backup Configuration
+enable_backup    = true
+backup_schedule  = "0 2 * * *" # Daily at 2 AM
+
+# GitHub Configuration (for Cloud Build)
+github_owner = "your-github-username-or-org"
+github_repo  = "eloqua-api-assessment"
+
+# Organization Configuration
+organization_domain = "your-org.com"
+
+# Resource Labels
+labels = {
+  app         = "kairo-eloqua-assessment"
+  environment = "production"
+  team        = "platform"
+  cost_center = "engineering"
+  managed_by  = "terraform"
+}
